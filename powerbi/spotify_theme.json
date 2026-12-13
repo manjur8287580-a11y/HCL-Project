@@ -1,0 +1,16 @@
+{
+  "name": "Spotify Dark Analytics Theme",
+  "dataColors": [
+    "#1DB954",
+    "#38BDF8",
+    "#F59E0B",
+    "#FB7185",
+    "#A78BFA",
+    "#2DD4BF",
+    "#FB923C",
+    "#E2E8F0"
+  ],
+  "background": "#0B0E14",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#1DB954"
+}

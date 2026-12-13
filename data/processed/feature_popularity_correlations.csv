@@ -1,0 +1,11 @@
+feature,pearson_r,pearson_p_value,spearman_rho,spearman_p_value,direction,strength
+loudness,0.5533,0.0,0.4572,0.0,Positive,Moderate-to-Strong
+acousticness,-0.528,0.0,-0.3666,0.0,Negative,Moderate-to-Strong
+danceability,0.5086,0.0,0.5004,0.0,Positive,Moderate-to-Strong
+energy,0.4435,0.0,0.352,1.4356e-289,Positive,Moderate-to-Strong
+duration_sec,-0.3707,3e-323,-0.3621,1.6842e-307,Negative,Moderate-to-Strong
+instrumentalness,-0.3013,6.3888e-209,-0.3457,1.3252e-278,Negative,Moderate-to-Strong
+speechiness,0.2825,7.0124e-183,0.3043,2.8099e-213,Positive,Moderate
+valence,0.2317,5.7129e-122,0.2402,2.9194e-131,Positive,Moderate
+tempo,0.0784,4.1041e-15,0.0656,5.2013e-11,Positive,Weak
+liveness,0.022,0.027793,0.016,0.10877,Positive,Negligible

@@ -1,0 +1,59 @@
+// ============================================================================
+// Project 23: Music Streaming Trends Analysis — Power BI DAX Measures
+// ============================================================================
+
+Total Tracks = COUNTROWS(fact_tracks)
+
+Total Streams = SUM(fact_tracks[streams])
+
+Total Streams (Billions) = DIVIDE([Total Streams], 1000000000, 0)
+
+Avg Streams per Track = AVERAGE(fact_tracks[streams])
+
+Avg Popularity = AVERAGE(fact_tracks[popularity])
+
+Avg Danceability = AVERAGE(fact_tracks[danceability])
+
+Avg Energy = AVERAGE(fact_tracks[energy])
+
+Avg Valence = AVERAGE(fact_tracks[valence])
+
+Avg Loudness (dB) = AVERAGE(fact_tracks[loudness])
+
+Avg Duration (Sec) = AVERAGE(fact_tracks[duration_sec])
+
+Explicit Track Count = CALCULATE(COUNTROWS(fact_tracks), fact_tracks[explicit] = 1)
+
+Explicit Share % = DIVIDE([Explicit Track Count], [Total Tracks], 0)
+
+Catalog Stream Share % =
+DIVIDE(
+    [Total Streams],
+    CALCULATE([Total Streams], ALL(fact_tracks)),
+    0
+)
+
+Artist Stream Rank =
+RANKX(
+    ALL(dim_artist[artist_name]),
+    [Total Streams],
+    ,
+    DESC,
+    DENSE
+)
+
+YoY Danceability Delta =
+VAR CurrYear = MAX(dim_date[release_year])
+VAR PrevDance =
+    CALCULATE(
+        [Avg Danceability],
+        FILTER(ALL(dim_date[release_year]), dim_date[release_year] = CurrYear - 1)
+    )
+RETURN
+IF(NOT ISBLANK(PrevDance), [Avg Danceability] - PrevDance)
+
+Viral Hit Tracks (80+) =
+CALCULATE(
+    COUNTROWS(fact_tracks),
+    fact_tracks[popularity] >= 80
+)
